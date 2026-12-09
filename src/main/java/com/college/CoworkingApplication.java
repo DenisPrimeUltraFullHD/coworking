@@ -22,27 +22,27 @@ import java.util.Scanner;
  * Методи:
  * - main(String[] args): запускає додаток Spring Boot.
  * - run(String... args): метод, що виконується після запуску додатку. Виводить меню для користувача.
- * - addScheduleFromCsv(): додає розклад з CSV-файлу до бази даних.
- * - viewAllSchedules(): виводить всі розклади з бази даних.
- * - dropAllSchedules(): видаляє всі розклади з бази даних.
+ * - addCoworkingFromCsv(): додає розклад з CSV-файлу до бази даних.
+ * - viewAllCoworkings(): виводить всі розклади з бази даних.
+ * - dropAllCoworkings(): видаляє всі розклади з бази даних.
  * 
  * Поля:
- * - scheduleRepository: репозиторій для роботи з розкладами.
+ * - coworkingApplicationRepository: репозиторій для роботи з розкладами.
  * 
  * Використовує:
  * - Scanner для зчитування вводу користувача.
  * - CSVReader для зчитування даних з CSV-файлу.
- * - Schedule для представлення документу розкладу.
- * - ScheduleRepository для взаємодії з базою даних.
+ * - Coworking для представлення документу розкладу.
+ * - CoworkingRepository для взаємодії з базою даних.
  */
 @SpringBootApplication
-public class CollegeApplication implements CommandLineRunner {
+public class CoworkingApplication implements CommandLineRunner {
 
     @Autowired
-    private ScheduleRepository scheduleRepository;
+    private CoworkingRepository coworkingRepository;
 
     public static void main(String[] args) {
-        SpringApplication.run(CollegeApplication.class, args);
+        SpringApplication.run(CoworkingApplication.class, args);
     }
 
     @Override
@@ -60,13 +60,13 @@ public class CollegeApplication implements CommandLineRunner {
 
             switch (choice) {
                 case 1:
-                    addScheduleFromCsv();
+                    addCoworkingFromCsv();
                     break;
                 case 2:
-                    viewAllSchedules();
+                    viewAllCoworkings();
                     break;
                 case 3:
-                    dropAllSchedules();
+                    dropAllCoworkings();
                     break;
                 case 4:
                     System.exit(0);
@@ -77,16 +77,16 @@ public class CollegeApplication implements CommandLineRunner {
         }
     }
 
-    private void addScheduleFromCsv() {
-        try (CSVReader reader = new CSVReader(new InputStreamReader(getClass().getClassLoader().getResourceAsStream("schedule.csv"),
+    private void addCoworkingFromCsv() {
+        try (CSVReader reader = new CSVReader(new InputStreamReader(getClass().getClassLoader().getResourceAsStream("coworking.csv"),
         StandardCharsets.UTF_8))) {
             List<String[]> records = reader.readAll();
             
             records.remove(0); // Видалити перший рядок з назвами стовпців
 
-            List<Schedule> scheduleList = new ArrayList<>();
+            List<Coworking> coworkingApplicationList = new ArrayList<>();
             for (String[] record : records) {
-                Schedule schedule = new Schedule(
+                Coworking coworkingApplication = new Coworking(
                     record[0], // studentFirstName
                     record[1], // studentLastName
                     record[2], // teacherFirstName
@@ -94,35 +94,32 @@ public class CollegeApplication implements CommandLineRunner {
                     record[4], // courseName
                     record[5], // departmentName
                     record[6], // roomNumber
-                    record[7], // semester
-                    record[8], // year
-                    record[9], // startTime
-                    record[10] // endTime
+                    record[7] // semeste
                 );
 
-                scheduleList.add(schedule);
+                coworkingApplicationList.add(coworkingApplication);
             }
             
-            scheduleRepository.saveAll(scheduleList);
-            System.out.println(scheduleList.size() + " документів з рядками з розкладу завантажено з CSV.");
+            coworkingRepository.saveAll(coworkingApplicationList);
+            System.out.println(coworkingApplicationList.size() + " документів з рядками з розкладу завантажено з CSV.");
         } catch (Exception e) {
             e.printStackTrace();
             System.out.println("Не вдалось завантажити рядок розкладу з CSV.");
         }
     }
 
-    private void viewAllSchedules() {
-        List<Schedule> schedules = scheduleRepository.findAll();
-        if (schedules.isEmpty()) {
+    private void viewAllCoworkings() {
+        List<Coworking> coworkingApplications = coworkingRepository.findAll();
+        if (coworkingApplications.isEmpty()) {
             System.out.println("Документи з рядками розкладу не знайдено.");
         } else {
-            System.out.println("Знайдено " + schedules.size() + " документів розкладу:");
-            schedules.forEach(System.out::println);
+            System.out.println("Знайдено " + coworkingApplications.size() + " документів розкладу:");
+            coworkingApplications.forEach(System.out::println);
         }
     }
 
-    private void dropAllSchedules() {
-        scheduleRepository.deleteAll();
+    private void dropAllCoworkings() {
+        coworkingRepository.deleteAll();
         System.out.println("Розклад видалено.");
     }
 }
