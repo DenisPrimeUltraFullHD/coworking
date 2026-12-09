@@ -50,9 +50,9 @@ public class CoworkingApplication implements CommandLineRunner {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
-            System.out.println("1. Додати розклад з CSV-файлу");
-            System.out.println("2. Подивитись розклад");
-            System.out.println("3. Видалити розклад");
+            System.out.println("1. Додати інформацію з CSV-файлу");
+            System.out.println("2. Подивитись бронювання");
+            System.out.println("3. Видалити iнформацію про бронювання");
             System.out.println("4. Вихід");
             System.out.print("Введіть номер команди (1-4): ");
             int choice = scanner.nextInt();

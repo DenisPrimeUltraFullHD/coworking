@@ -6,7 +6,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 /* 
   Колекція, в якій зберігатися документ баз даних MongoDB, що показует резидентов и какие ресурсы забронированы на какое время.
 */
-@Document(collection = "coworking-schedule")
+@Document(collection = "coworking")
 public class Coworking {
     @Id
     private String id;
